@@ -296,12 +296,12 @@ class ServicesBloc extends Cubit<ServicesState> {
     // return result.fold((l) => List<String>.empty(), (r) => r);
   }
 
-  Future<List<String>> getTrainingCerttypeList({
+  Future<List<NameIdEntity>> getTrainingCerttypeList({
     required Map<String, dynamic> requestParams,
   }) async {
     return ConstantConfig()
         .triningCertificateType
-        .map((e) => e[isLocalEn ? 'typeEn' : 'typeAr'].toString())
+        .map((e) => NameIdEntity(e['value'].toString(), e['typeEn'].toString(), nameAR: e['typeAr'].toString()))
         .toList();
     // final result = await servicesUseCase.getTrainingCerttypeList(
     //     requestParams: requestParams);

@@ -414,8 +414,18 @@ class ConstantConfig {
   static AccessToken? fcmAccessTokenJson;
 
   final triningCertificateType = [
-    {"id": 1, "typeEn": "General Skill", "typeAr": "المهارات العامة"},
-    {"id": 2, "typeEn": " Specialized Skill", "typeAr": "المهارة المتخصصة"},
+    {
+      "id": 1,
+      "typeEn": "General Skill",
+      "typeAr": "المهارات العامة",
+      "value": "GENERAL"
+    },
+    {
+      "id": 2,
+      "typeEn": " Specialized Skill",
+      "typeAr": "المهارة المتخصصة",
+      "value": "SPECIALIZED"
+    },
   ];
   final resignationReasons = [
     {

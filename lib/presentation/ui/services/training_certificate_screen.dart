@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:malomati/core/common/common.dart';
 import 'package:malomati/core/common/common_utils.dart';
 import 'package:malomati/core/network/api_urls.dart';
+import 'package:malomati/domain/entities/name_id_entity.dart';
 import 'package:malomati/injection_container.dart';
 import 'package:malomati/presentation/bloc/services/services_bloc.dart';
 import 'package:malomati/presentation/ui/home/widgets/upload_file_widget.dart';
@@ -38,7 +39,7 @@ class _TrainingCertificateScreenState extends State<TrainingCertificateScreen> {
   final List<dynamic> _uploadFiles = [];
   bool _didInit = false;
   bool _isLoaderShowing = false;
-  Future<List<String>>? _trainingTypeFuture;
+  Future<List<NameIdEntity>>? _trainingTypeFuture;
 
   void _onSubmit(String clickedButton) {
     if (_formKey.currentState!.validate()) {
@@ -172,14 +173,14 @@ class _TrainingCertificateScreenState extends State<TrainingCertificateScreen> {
                             FutureBuilder(
                                 future: _trainingTypeFuture,
                                 builder: (context, snapShot) {
-                                  return DropDownWidget<String>(
+                                  return DropDownWidget<NameIdEntity>(
                                     list: snapShot.data ?? [],
                                     height: resources.dimen.dp27,
                                     labelText: context.string.typeOfCertificate,
                                     errorMessage:
                                         context.string.typeOfCertificate,
                                     callback: (value) {
-                                      trainingCerttype = value ?? '';
+                                      trainingCerttype = value?.id ?? '';
                                       _formKey.currentState!.validate();
                                     },
                                   );
