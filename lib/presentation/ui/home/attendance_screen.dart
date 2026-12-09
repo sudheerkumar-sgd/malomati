@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 import 'package:malomati/config/flavor_config.dart';
 import 'package:malomati/core/common/common.dart';
 import 'package:malomati/core/common/common_utils.dart';
+import 'package:malomati/core/managers/dashboard_leave_balances.dart';
 import 'package:malomati/core/managers/location_access_manager.dart';
 import 'package:malomati/domain/entities/attendance_entity.dart';
 import 'package:malomati/injection_container.dart';
@@ -216,7 +217,16 @@ class _AttendanceViewState extends State<AttendanceView> {
     }
   }
 
+  bool _canShortLeave() {
+    final balances = sl<DashboardLeaveBalances>();
+    // Use last persisted permission hours if dashboard API has not responded yet.
+    balances.loadCached();
+    return balances.canUseShortLeave;
+  }
+
   List<Map<String, dynamic>> _attendanceOptions() {
+    final canShortLeave = _canShortLeave();
+
     if (widget.attendanceType == AttendanceType.punchIn) {
       return [
         {
@@ -227,7 +237,7 @@ class _AttendanceViewState extends State<AttendanceView> {
         {
           'name': context.string.shortLeaveIn,
           'id': '3',
-          'isEnabled': true,
+          'isEnabled': canShortLeave,
         },
         {
           'name': context.string.officialIn,
@@ -251,7 +261,7 @@ class _AttendanceViewState extends State<AttendanceView> {
       {
         'name': context.string.shortLeaveOut,
         'id': '4',
-        'isEnabled': true,
+        'isEnabled': canShortLeave,
       },
       {
         'name': context.string.officialWorkOut,

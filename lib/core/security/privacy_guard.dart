@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:malomati/res/drawables/drawable_assets.dart';
 
-/// Masks the UI before OS snapshots and clears the clipboard in background.
+/// Masks the UI before OS snapshots.
 class PrivacyGuard extends StatefulWidget {
   const PrivacyGuard({super.key, required this.child});
 
@@ -34,7 +33,6 @@ class _PrivacyGuardState extends State<PrivacyGuard>
         state == AppLifecycleState.paused ||
         state == AppLifecycleState.hidden;
     if (hide) {
-      Clipboard.setData(const ClipboardData(text: ''));
       if (!_masked && mounted) setState(() => _masked = true);
     } else if (state == AppLifecycleState.resumed) {
       if (_masked && mounted) setState(() => _masked = false);

@@ -222,6 +222,7 @@ void logout(BuildContext context) {
   context.userDB.delete(isMaangerKey);
   context.userDB.delete(favoriteKey);
   context.userDB.delete(locationAccessDepartments);
+  context.userDB.delete(lastPermissionHours);
   Phoenix.rebirth(context);
 }
 

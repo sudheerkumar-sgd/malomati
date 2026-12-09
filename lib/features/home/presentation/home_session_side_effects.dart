@@ -37,6 +37,9 @@ class HomeSessionSideEffects {
         sick: '${entity.sICKACCRUAL ?? '0'} ${context.string.days}',
         permission:
             '${entity.pERMISSIONACCRUAL ?? '0'} ${context.string.hours}',
+        permissionHours: DashboardLeaveBalances.parsePermissionHours(
+          entity.pERMISSIONACCRUAL,
+        ),
       );
       ConstantConfig.cancelInvoiceUsers =
           state.dashboardEntity.entity?.cANCELINVOICEUSERS ?? '';

@@ -37,6 +37,7 @@ const String isAnniversaryShowedKey = "is_anniversary_showed";
 const String lastTemperature = "temperature";
 const String lastWeathercode = "weathercode";
 const String lastWeatherCheckDate = "weather_check_date";
+const String lastPermissionHours = "last_permission_hours";
 const String accessTokenDataKey = "access_token_data";
 const String showRatingMonth = "show_rating_month";
 const String locationAccessDepartments = "location_access_departments";

@@ -32,6 +32,10 @@ Future<void> init() async {
   registerBlocs(sl);
 
   sl.registerFactory(() => ConstantConfig());
-  sl.registerLazySingleton(() => DashboardLeaveBalances());
+  sl.registerLazySingleton(() {
+    final balances = DashboardLeaveBalances();
+    balances.loadCached();
+    return balances;
+  });
   sl.registerLazySingleton(() => LocationAccessManager(attendanceBloc: sl()));
 }
